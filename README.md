@@ -41,3 +41,17 @@ To copy the generated site into the local published-output repository:
 ```bash
 PUBLISH_REPO=/path/to/pagghiu.github.io npm run publish:local
 ```
+
+
+## Conference presentations
+
+The Talks listing is at `/SaneCppLibraries/talks/`. The Pavia 2026 deck is a self-contained public export under `public/SaneCppLibraries/talks/pavia-2026/`, generated from the presentation repository. Do not edit the exported files by hand. From the presentation repository:
+
+```sh
+npm ci
+npm run stage:website -- --website /path/to/pagghiu.github.io-source
+```
+
+Then run `npm run build` here and review the site before publishing. The source media is tracked with Git LFS; use `git lfs pull` after cloning. CI checks out LFS objects, and the build verifies every exported asset against `export-manifest.json` and rejects unresolved pointers. The existing generated-output repository receives actual files for GitHub Pages, which does not serve LFS pointers. The public deck contains no speaker notes or Presenter/rehearsal pages.
+
+The Talks listing is linked from the shared header, footer and Community page. `npm run dev` supports the same trailing-slash presentation URLs as the published site. Run `npm run test:talks` for the directory-route regression check.

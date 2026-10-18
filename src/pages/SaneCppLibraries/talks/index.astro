@@ -1,0 +1,42 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { withBase } from "../../../lib/base";
+const slides = withBase("/talks/pavia-2026/");
+const conference = "https://italiancpp.github.io/cppday26/";
+const talk = "https://italiancpp.github.io/cppday26/#talk_id_Old-School_Cpp_for_the_Agentic_Age__Lessons_from_Sane_Cpp_Libraries";
+---
+
+<BaseLayout title="Talks | Sane C++ Libraries" description="Conference presentations about Sane C++ Libraries, systems programming, and development with coding agents.">
+  <section class="shell page-hero">
+    <div class="section-heading">
+      <div class="eyebrow">Talks</div>
+      <h1>Talks and presentations</h1>
+      <p>API examples, design decisions, and experiences from building Sane C++ Libraries.</p>
+    </div>
+    <article class="card talk-card">
+      <div class="talk-meta"><time datetime="2026-10-17">17 October 2026</time><span>Pavia, Italy</span></div>
+      <h2>Old-School C++ for the Agentic Age:<br />Lessons from Sane C++ Libraries</h2>
+      <p class="talk-speaker">Stefano Cristiano · C++ Day 2026</p>
+      <p>Cross-platform APIs, explicit memory and lifetime contracts, fast verification loops, and development with coding agents. Includes the conference-day AsyncExecution experiment in the bonus slides.</p>
+      <div class="talk-actions">
+        <a class="slides-link" href={slides + "?lang=en"}>Slides in English <span aria-hidden="true">→</span></a>
+        <a class="slides-link" href={slides + "?lang=it"} lang="it">Slide in italiano <span aria-hidden="true">→</span></a>
+      </div>
+      <p class="talk-help">Interactive slides with animations and recorded demos. Use arrows, swipe, or Contents to browse; switch language inside the deck.</p>
+      <div class="conference-links"><a href={conference}>C++ Day 2026 conference</a><a href={talk}>Talk abstract and details</a></div>
+    </article>
+  </section>
+</BaseLayout>
+
+<style>
+  .talk-card { padding:clamp(1.4rem,4vw,2.5rem); max-width:1100px; }
+  .talk-meta,.conference-links,.talk-actions { display:flex;flex-wrap:wrap;gap:0.8rem 1.5rem; }
+  .talk-meta { color:var(--muted);font-size:0.95rem; }
+  .talk-card h2 { font-size:clamp(1.65rem,3.5vw,2.7rem);line-height:1.2;margin:1.1rem 0; }
+  .talk-speaker { font-weight:600;margin-bottom:1rem; }
+  .talk-actions { margin:1.6rem 0 1rem; }
+  .slides-link { display:inline-flex;gap:1rem;align-items:center;border:1px solid var(--accent-cool);padding:0.75rem 1.1rem;border-radius:7px;color:var(--accent-cool);font-weight:650;text-decoration:none; }
+  .slides-link:hover { background:color-mix(in srgb,var(--accent-cool) 10%,transparent); }
+  .talk-help { color:var(--muted);font-size:0.95rem; }
+  .conference-links { border-top:1px solid var(--border);margin-top:1.5rem;padding-top:1.2rem; }
+</style>

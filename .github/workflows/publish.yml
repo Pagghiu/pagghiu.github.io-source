@@ -29,6 +29,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           path: website-source
+          lfs: true
 
       - name: Resolve Sane C++ ref
         id: sane-ref

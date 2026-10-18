@@ -1,0 +1,10 @@
+
+# Source media for public talk bundles; CI checks out resolved media for Pages.
+public/SaneCppLibraries/talks/**/*.mp4 filter=lfs diff=lfs merge=lfs -text
+public/SaneCppLibraries/talks/**/*.png filter=lfs diff=lfs merge=lfs -text
+public/SaneCppLibraries/talks/**/*.jpg filter=lfs diff=lfs merge=lfs -text
+public/SaneCppLibraries/talks/**/*.jpeg filter=lfs diff=lfs merge=lfs -text
+public/SaneCppLibraries/talks/**/*.MP4 filter=lfs diff=lfs merge=lfs -text
+public/SaneCppLibraries/talks/**/*.PNG filter=lfs diff=lfs merge=lfs -text
+public/SaneCppLibraries/talks/**/*.JPG filter=lfs diff=lfs merge=lfs -text
+public/SaneCppLibraries/talks/**/*.JPEG filter=lfs diff=lfs merge=lfs -text

@@ -5,6 +5,7 @@ import { defineConfig } from "astro/config";
 import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 import { legacyRedirects } from "./scripts/legacy-routes.mjs";
+import { serveTalkDirectoriesInDev } from "./scripts/serve-talks-in-dev.mjs";
 
 const base = "/SaneCppLibraries";
 const websiteRoot = path.dirname(fileURLToPath(import.meta.url));
@@ -128,9 +129,9 @@ function serveLegacyRedirectsInDev() {
 export default defineConfig({
   site: "https://pagghiu.github.io",
   output: "static",
-  integrations: [mdx(), sitemap()],
+  integrations: [mdx(), sitemap({ customPages: ["https://pagghiu.github.io/SaneCppLibraries/talks/pavia-2026/"] })],
   vite: {
-    plugins: [serveLegacyRedirectsInDev(), serveDoxygenInDev(), servePagefindInDev()]
+    plugins: [serveTalkDirectoriesInDev(path.join(websiteRoot, "public")), serveLegacyRedirectsInDev(), serveDoxygenInDev(), servePagefindInDev()]
   },
   markdown: {
     shikiConfig: {

@@ -5,10 +5,11 @@
   "version": "0.1.0",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/postbuild.mjs && pagefind --site dist",
+    "build": "node scripts/check-talk-assets.mjs && astro build && node scripts/postbuild.mjs && pagefind --site dist",
     "build:publish": "node scripts/build-sane-docs.mjs && npm run build",
     "publish:local": "node scripts/publish-local.mjs",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "test:talks": "node --test tests/talks-routing.test.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^4.3.0",
