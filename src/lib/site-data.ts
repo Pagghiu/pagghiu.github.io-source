@@ -407,6 +407,86 @@ export function getLibraries(): Library[] {
   });
 }
 
+export type ExtraLibrary = {
+  slug: string;
+  title: string;
+  summary: string;
+  sourcePath: string;
+  sourceUrl: string;
+};
+
+function repositoryUrl(file: string) {
+  return `${repoGitHubRoot}/${path.relative(repoRoot, file).split(path.sep).map(encodeURIComponent).join("/")}`;
+}
+
+export function getExperimentalLibraries(): ExtraLibrary[] {
+  const directory = path.join(repoRoot, "Extra", "Experimental");
+  if (!fs.existsSync(directory)) return [];
+  return fs.readdirSync(directory, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => path.join(directory, entry.name, "README.md"))
+    .filter((file) => fs.existsSync(file))
+    .sort()
+    .map((file) => {
+      const raw = fs.readFileSync(file, "utf8");
+      const name = path.basename(path.dirname(file));
+      return {
+        slug: normalizeSlug(name),
+        title: raw.match(/^#\s+(.+)$/m)?.[1].replace(/\s*\(experimental\)$/i, "") ?? name,
+        summary: cleanInlineText((raw.split(/\n\s*\n/).find((block) => !block.startsWith("#") && !block.startsWith("Experimental code")) ?? name).replace(/\s*\[Experimental policy\]\([^)]+\)\.?/g, "")),
+        sourcePath: file,
+        sourceUrl: repositoryUrl(file)
+      };
+    });
+}
+
+export function getDeprecatedLibraries(): ExtraLibrary[] {
+  const directory = path.join(repoRoot, "Extra", "Deprecated", "Documentation");
+  if (!fs.existsSync(directory)) return [];
+  return readFiles(directory).filter((file) => path.basename(file) !== "LibrariesExtra.md").map((file) => {
+    const raw = fs.readFileSync(file, "utf8");
+    const header = extractPageHeader(raw);
+    return {
+      slug: normalizeSlug(header.pageId),
+      title: header.title,
+      summary: cleanInlineText(header.brief),
+      sourcePath: file,
+      sourceUrl: repositoryUrl(file)
+    };
+  });
+}
+
+export function getExperimentalPolicyUrl() {
+  return repositoryUrl(path.join(repoRoot, "Extra", "Experimental", "README.md"));
+}
+
+export function renderExperimentalMarkdown(library: ExtraLibrary) {
+  const source = fs.readFileSync(library.sourcePath, "utf8").replace(/^#\s+.+\n/, "");
+  const tokens = marked.lexer(source);
+  const localRoutes = new Map(getLibraries().map((entry) => [entry.sourcePath, withSiteBase(`/libraries/${entry.slug}/`)]));
+  for (const entry of getExperimentalLibraries()) {
+    localRoutes.set(entry.sourcePath, withSiteBase(`/experimental/${entry.slug}/`));
+  }
+  const headingIds = new Map<string, number>();
+  marked.walkTokens(tokens, (token) => {
+    if (token.type === "link" || token.type === "image") {
+      if (/^(?:[a-z][a-z\d+.-]*:|\/|#)/i.test(token.href)) return;
+      const [target, fragment] = token.href.split(/#(.*)/s);
+      const file = path.resolve(path.dirname(library.sourcePath), target);
+      token.href = (localRoutes.get(file) ?? repositoryUrl(file)) + (fragment ? `#${fragment}` : "");
+    }
+    if (token.type === "heading") {
+      const baseId = cleanInlineText(token.text).toLowerCase().replace(/[^\p{L}\p{N}_ -]/gu, "").replace(/ /g, "-");
+      const count = headingIds.get(baseId) ?? 0;
+      headingIds.set(baseId, count + 1);
+      const id = count ? `${baseId}-${count}` : baseId;
+      const depth = Math.min(token.depth + 1, 6);
+      Object.assign(token, { type: "html", text: `<h${depth} id="${id}">${marked.parseInline(token.text)}</h${depth}>\n`, block: true });
+    }
+  });
+  return marked.parser(tokens);
+}
+
 export function getSkills(): SkillCard[] {
   return readNestedSkillFiles(skillsDir).map((file) => {
     const raw = fs.readFileSync(file, "utf8");

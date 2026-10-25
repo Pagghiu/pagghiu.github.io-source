@@ -1,9 +1,11 @@
 ---
-import { getGuides, getLibraries } from "../lib/site-data";
+import { getGuides, getLibraries, getExperimentalLibraries, getDeprecatedLibraries } from "../lib/site-data";
 import { withBase } from "../lib/base";
 
 const libraries = getLibraries();
 const guides = getGuides();
+const experiments = getExperimentalLibraries();
+const deprecated = getDeprecatedLibraries();
 const pathname = Astro.url.pathname;
 const isGuide = pathname.includes("/guides/");
 const isLibrary = pathname.includes("/libraries/");
@@ -27,6 +29,24 @@ const isActive = (href: string) => pathname === withBase(href);
           {library.title}
         </a>
       ))}
+    </nav>
+  </details>
+
+  <details open data-default-open="true">
+    <summary><span>Experimental</span><span class="count">{experiments.length}</span></summary>
+    <nav aria-label="Experimental">
+      <a href={withBase("/libraries/#experimental")}>Experimental policy and index</a>
+      {experiments.map((library) => (
+        <a class:list={{ active: isActive(`/experimental/${library.slug}/`) }} href={withBase(`/experimental/${library.slug}/`)} aria-current={isActive(`/experimental/${library.slug}/`) ? "page" : undefined}>{library.title}</a>
+      ))}
+    </nav>
+  </details>
+
+  <details data-default-open="false">
+    <summary><span>Deprecated</span><span class="count">{deprecated.length}</span></summary>
+    <nav aria-label="Deprecated">
+      <a href={withBase("/libraries/#deprecated")}>Deprecated library index</a>
+      {deprecated.map((library) => <a href={library.sourceUrl}>{library.title} ↗</a>)}
     </nav>
   </details>
 

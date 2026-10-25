@@ -1,0 +1,54 @@
+---
+import { getExperimentalLibraries, getDeprecatedLibraries, getExperimentalPolicyUrl } from "../lib/site-data";
+import { withBase } from "../lib/base";
+
+const experiments = getExperimentalLibraries();
+const deprecated = getDeprecatedLibraries();
+---
+
+<section class="shell extra-section" id="experimental" aria-labelledby="experimental-heading">
+  <div class="section-heading">
+    <div class="eyebrow">Outside the supported library set</div>
+    <h2 id="experimental-heading">Experimental</h2>
+    <p>Optional prototypes maintained for evaluation. APIs, layout, and availability may change or be removed without compatibility guarantees.</p>
+    <a class="text-link" href={getExperimentalPolicyUrl()}>Experimental policy and build requirements</a>
+  </div>
+  <div class="card-grid">
+    {experiments.map((library) => (
+      <a class="card" href={withBase(`/experimental/${library.slug}/`)}>
+        <span class="eyebrow">Experimental</span>
+        <h3>{library.title}</h3>
+        <p>{library.summary}</p>
+        <span class="text-link">Read the experiment →</span>
+      </a>
+    ))}
+  </div>
+  {!experiments.length && <p>No experiments are listed in this source revision.</p>}
+</section>
+
+<section class="shell extra-section" id="deprecated" aria-labelledby="deprecated-heading">
+  <div class="section-heading">
+    <div class="eyebrow">Historical code</div>
+    <h2 id="deprecated-heading">Deprecated</h2>
+    <p>These libraries live under Extra/Deprecated. Their original documentation is retained for reference; choose the current library catalog for new projects.</p>
+  </div>
+  <div class="card-grid">
+    {deprecated.map((library) => (
+      <a class="card" href={library.sourceUrl}>
+        <span class="eyebrow">Deprecated</span>
+        <h3>{library.title}</h3>
+        <p>{library.summary}</p>
+        <span class="text-link">Original documentation on GitHub →</span>
+      </a>
+    ))}
+  </div>
+  {!deprecated.length && <p>No deprecated libraries are listed in this source revision.</p>}
+</section>
+
+<style>
+  .extra-section { margin-top: 4rem; scroll-margin-top: 6rem; }
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1rem; }
+  .card { padding: 1.4rem; }
+  .card h3 { margin: 0.6rem 0; }
+  .card p { color: var(--muted-strong); line-height: 1.6; }
+</style>

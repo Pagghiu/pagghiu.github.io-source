@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
+import ExtraLibrarySections from "../../../components/ExtraLibrarySections.astro";
 import LibraryIcon from "../../../components/LibraryIcon.astro";
 import MaturityBadge from "../../../components/MaturityBadge.astro";
 import { getLibraries } from "../../../lib/site-data";
@@ -55,11 +56,12 @@ const orderedLibraries = [...libraries].sort((left, right) => {
       <div class="eyebrow">Libraries</div>
       <h1>Library index</h1>
       <p>Start with Async or choose the smallest useful building block for your program.</p>
+      <p><a class="text-link" href="#experimental">Experimental</a> · <a class="text-link" href="#deprecated">Deprecated</a></p>
     </div>
 
     <div class="catalog-summary panel">
       <strong>{libraries.length}</strong>
-      <span>libraries</span>
+      <span>libraries in the supported catalog</span>
       <small>Each row opens the library guide, dependencies, examples, and generated reference.</small>
     </div>
   </section>
@@ -82,7 +84,7 @@ const orderedLibraries = [...libraries].sort((left, right) => {
 
   <section class="shell catalog-section">
     <div class="section-heading">
-      <div class="eyebrow">All libraries</div>
+      <div class="eyebrow">Supported library catalog</div>
       <h2>One index, six themes</h2>
       <p>Theme labels make related areas easier to scan without separating the catalog into different lists.</p>
     </div>
@@ -119,6 +121,7 @@ const orderedLibraries = [...libraries].sort((left, right) => {
       })}
     </div>
   </section>
+  <ExtraLibrarySections />
 </BaseLayout>
 
 <style>

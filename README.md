@@ -30,6 +30,14 @@ npm run build
 
 `npm run build` builds the Astro site and copies any existing Doxygen output from the selected Sane C++ checkout.
 
+The library index and sidebar list experimental and deprecated code separately from
+the supported library catalog. Experimental pages are discovered from
+`Extra/Experimental/*/README.md`; their relative documentation and source links
+are resolved for the website. Deprecated entries link to the original documents
+under `Extra/Deprecated/Documentation/`. Checkouts without these directories are
+also supported. Run `npm run test:extras` (Node.js 22.18 or newer) to check discovery,
+catalog separation, and README links.
+
 For a full publish build, including Sane C++ Doxygen and coverage generation:
 
 ```bash
