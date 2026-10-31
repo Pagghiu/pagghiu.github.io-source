@@ -261,6 +261,27 @@ const hasToc = toc.length > 0;
     gap: 1rem;
   }
 
+  @media (max-width: 1200px) {
+    .blog-main.has-toc .blog-frame {
+      grid-template-columns: minmax(11rem, 14rem) minmax(0, 820px);
+    }
+
+    .blog-toc {
+      display: none;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .blog-frame,
+    .blog-main.has-toc .blog-frame {
+      grid-template-columns: minmax(0, 820px);
+    }
+
+    .blog-sidebar {
+      display: none;
+    }
+  }
+
   @media (max-width: 720px) {
     .blog-main {
       padding-top: 1.4rem;
