@@ -1,6 +1,7 @@
 Title: 🍁 Sane C++ October 26
 Date: 2026-10-31
 Category: SaneCppLibraries
+Image: 2026-10-31-SaneCppLibrariesUpdate/october-article.png
 Slug: site/blog/2026-10-31-SaneCppLibrariesUpdate
 Summary: Welcome to the October 2026 update!<br> This month: C++ Day, an AsyncExecution experiment that helped strengthen Async, shorter CI jobs, and more Fil-C coverage.
 TOC:    #section-0,October Updates
