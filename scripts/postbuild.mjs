@@ -6,6 +6,7 @@ const defaultSaneCppRepo = path.resolve(process.cwd(), "..", "SC-website");
 const projectRoot = path.resolve(process.env.SANE_CPP_REPO ?? defaultSaneCppRepo);
 const distDir = path.resolve(process.cwd(), "dist");
 const doxygenDir = path.join(projectRoot, "_Build", "_Documentation", "docs");
+const dependenciesDir = path.join(projectRoot, "_Build", "_Dependencies");
 const saneSectionDir = path.join(distDir, "SaneCppLibraries");
 const referenceDir = path.join(saneSectionDir, "reference", "doxygen");
 function ensureDir(directory) {
@@ -49,6 +50,14 @@ if (fs.existsSync(doxygenDir)) {
     path.join(referenceDir, "index.html"),
     "<!doctype html><html lang=\"en\"><body><h1>Reference not built yet</h1><p>Run the documentation build first to populate the generated Doxygen subtree.</p></body></html>"
   );
+}
+
+if (fs.existsSync(dependenciesDir)) {
+  for (const entry of fs.readdirSync(dependenciesDir, { withFileTypes: true })) {
+    if (entry.isFile() && entry.name.endsWith(".svg")) {
+      fs.copyFileSync(path.join(dependenciesDir, entry.name), path.join(referenceDir, entry.name));
+    }
+  }
 }
 
 const renamedAsyncFibersReference = path.join(referenceDir, "library_async_fibers.html");

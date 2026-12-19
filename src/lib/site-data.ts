@@ -387,7 +387,8 @@ export function getLibraries(): Library[] {
     const dependencyGraphMatch = raw.match(/!\[Dependency Graph\]\(([^)]+)\)/);
     const dependencyLine = raw.match(/- Dependencies:\s+(.+)$/m)?.[1] ?? "";
     const dependencies = [...dependencyLine.matchAll(/\[([^\]]+)\]\(@ref [^)]+\)/g)].map((match) => match[1]);
-    const maturitySource = statusLine || readmeMaturity.get(header.pageId) || "";
+    const maturitySource = [statusLine, readmeMaturity.get(header.pageId), header.brief]
+      .find((source) => source && parseMaturity(source).tone !== "unknown") ?? "";
     const maturity = parseMaturity(maturitySource);
     return {
       slug,

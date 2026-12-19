@@ -22,7 +22,7 @@ const themes = [
   {
     label: "Web",
     tone: "web",
-    slugs: ["http", "http-client"]
+    slugs: ["http", "http-client", "https"]
   },
   {
     label: "Data",
@@ -32,7 +32,7 @@ const themes = [
   {
     label: "Security",
     tone: "security",
-    slugs: ["cryptography"]
+    slugs: ["cryptography", "tls"]
   }
 ];
 
@@ -73,7 +73,7 @@ const orderedLibraries = [...libraries].sort((left, right) => {
         <h2>Library map</h2>
       </div>
       <p>
-        Most libraries are independent. Higher-level libraries such as Async, Await, AsyncFibers, Http, and Plugin
+        Most libraries are independent. Higher-level libraries such as Async, Await, AsyncFibers, Tls, Http, Https, and Plugin
         combine smaller platform abstractions.
       </p>
     </div>
