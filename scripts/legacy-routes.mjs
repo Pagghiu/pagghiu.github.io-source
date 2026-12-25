@@ -18,6 +18,7 @@ export const legacyRedirects = {
   "library_http.html": "/SaneCppLibraries/libraries/http/",
   "library_http_client.html": "/SaneCppLibraries/libraries/http-client/",
   "library_https.html": "/SaneCppLibraries/libraries/https/",
+  "library_json.html": "/SaneCppLibraries/libraries/json/",
   "library_memory.html": "/SaneCppLibraries/libraries/memory/",
   "library_plugin.html": "/SaneCppLibraries/libraries/plugin/",
   "library_process.html": "/SaneCppLibraries/libraries/process/",
