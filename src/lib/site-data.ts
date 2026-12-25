@@ -441,6 +441,22 @@ export function getExperimentalLibraries(): ExtraLibrary[] {
     });
 }
 
+export function getExperimentalGuides(library: ExtraLibrary): ExtraLibrary[] {
+  const directory = path.join(path.dirname(library.sourcePath), "Documentation");
+  if (!fs.existsSync(directory)) return [];
+  return readFiles(directory).map((file) => {
+    const name = path.basename(file, ".md");
+    const raw = fs.readFileSync(file, "utf8");
+    return {
+      slug: normalizeSlug(name),
+      title: raw.match(/^# +(.+)$/m)?.[1] ?? name,
+      summary: "",
+      sourcePath: file,
+      sourceUrl: repositoryUrl(file)
+    };
+  });
+}
+
 export function getDeprecatedLibraries(): ExtraLibrary[] {
   const directory = path.join(repoRoot, "Extra", "Deprecated", "Documentation");
   if (!fs.existsSync(directory)) return [];
@@ -466,7 +482,11 @@ export function renderExperimentalMarkdown(library: ExtraLibrary) {
   const tokens = marked.lexer(source);
   const localRoutes = new Map(getLibraries().map((entry) => [entry.sourcePath, withSiteBase(`/libraries/${entry.slug}/`)]));
   for (const entry of getExperimentalLibraries()) {
-    localRoutes.set(entry.sourcePath, withSiteBase(`/experimental/${entry.slug}/`));
+    const route = withSiteBase(`/experimental/${entry.slug}/`);
+    localRoutes.set(entry.sourcePath, route);
+    for (const guide of getExperimentalGuides(entry)) {
+      localRoutes.set(guide.sourcePath, `${route}${guide.slug}/`);
+    }
   }
   const headingIds = new Map<string, number>();
   marked.walkTokens(tokens, (token) => {

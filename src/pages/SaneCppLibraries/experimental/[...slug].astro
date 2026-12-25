@@ -1,0 +1,63 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { getExperimentalLibraries, getExperimentalGuides, getExperimentalPolicyUrl, renderExperimentalMarkdown } from "../../../lib/site-data";
+import { withBase } from "../../../lib/base";
+
+export function getStaticPaths() {
+  return getExperimentalLibraries().flatMap((library) => {
+    const guides = getExperimentalGuides(library);
+    return [
+      { params: { slug: library.slug }, props: { library, guides, parent: null } },
+      ...guides.map((guide) => ({
+        params: { slug: `${library.slug}/${guide.slug}` },
+        props: { library: guide, guides: [], parent: library }
+      }))
+    ];
+  });
+}
+
+const { library, guides, parent } = Astro.props;
+const html = await renderExperimentalMarkdown(library);
+---
+
+<BaseLayout title={`${library.title} (experimental) | Sane C++ Libraries`} description={library.summary}>
+  <section class="shell page-hero">
+    <div class="eyebrow">Experimental</div>
+    <h1>{library.title}</h1>
+    {library.summary && <p>{library.summary}</p>}
+    <p>
+      {parent ? (
+        <a class="text-link" href={withBase(`/experimental/${parent.slug}/`)}>Back to {parent.title}</a>
+      ) : (
+        <a class="text-link" href={withBase("/libraries/#experimental")}>All experiments</a>
+      )}
+      {" · "}<a class="text-link" href={library.sourceUrl}>{parent ? "Guide" : "Source README"} on GitHub</a>
+    </p>
+  </section>
+  <div class="shell experiment-content">
+    <aside class="panel experimental-notice" aria-label="Experimental status">
+      <strong>Outside the supported library set</strong>
+      <p>Maintained for evaluation. APIs, layout, and availability may change or be removed without compatibility guarantees.</p>
+      <a class="text-link" href={getExperimentalPolicyUrl()}>Read the experimental policy</a>
+    </aside>
+    {guides.length > 0 && (
+      <nav class="panel experimental-notice" aria-label="Guides">
+        <strong>Guides</strong>
+        <ul>
+          {guides.map((guide) => (
+            <li><a class="text-link" href={withBase(`/experimental/${library.slug}/${guide.slug}/`)}>{guide.title}</a></li>
+          ))}
+        </ul>
+      </nav>
+    )}
+    <article class="panel prose" set:html={html} />
+  </div>
+</BaseLayout>
+
+<style>
+  .experiment-content { min-width: 0; }
+  .experimental-notice { padding: 1.5rem; margin-bottom: 1.5rem; border-left: 4px solid var(--accent-cool); }
+  article { padding: clamp(1rem, 3vw, 2rem); min-width: 0; overflow-wrap: anywhere; }
+  article :global(pre) { overflow-x: auto; }
+  article :global(h2), article :global(h3) { scroll-margin-top: 6rem; }
+</style>
